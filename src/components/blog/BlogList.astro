@@ -1,8 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content'
 
-import { PostPreview } from 'astro-pure/components/pages'
 import { Button, Icon } from 'astro-pure/user'
+import PostPreview from '@/components/blog/PostPreview.astro'
 
 interface Props {
   posts: CollectionEntry<'blog'>[]
