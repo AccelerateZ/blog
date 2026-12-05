@@ -24,8 +24,8 @@ import config from './src/site.config.ts'
 // https://astro.build/config
 export default defineConfig({
   // [Basic]
-  // TODO: 上线前改成你的实际域名（Cloudflare Pages 默认域名形如 https://<项目名>.pages.dev）
-  site: 'https://astro-theme-pure.pages.dev',
+  // 线上域名（GitHub Pages 自定义域名）
+  site: 'https://blog.acceleratez.fun',
   // Deploy to a sub path
   // https://astro-pure.js.org/docs/setup/deployment#platform-with-base-path
   // base: '/astro-pure/',
