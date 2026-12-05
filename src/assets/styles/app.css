@@ -1,0 +1,116 @@
+/* Maple Mono — loaded from CDN, not bundled into the build */
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.0/files/maple-mono-latin-400-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.0/files/maple-mono-latin-500-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.0/files/maple-mono-latin-700-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.0/files/maple-mono-latin-400-italic.woff2')
+    format('woff2');
+}
+
+/* Theme */
+:root {
+  /* Body: original theme font (Satoshi) + system CJK fallback */
+  --font-body:
+    'Satoshi', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  /* Code: Maple Mono (Latin) + Maple Mono NF CN (CJK), loaded from CDN */
+  --font-code:
+    'Maple Mono', 'Maple Mono NF CN', ui-monospace, SFMono-Regular, Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  /* Primary — MD3 primary */
+  --primary: 279 100% 44%; /* #9100de */
+  /* Foreground — MD3 on-background */
+  --foreground: 280 5% 11%; /* #1d1b1e */
+  /* MD3 on-surface-variant */
+  --muted-foreground: 285 5% 29%; /* #4b454d */
+  /* Background — MD3 background */
+  --background: 300 100% 99%; /* #fffbff */
+  /* MD3 surface-variant */
+  --muted: 300 21% 90%; /* #eadfea */
+  /* MD3 primary-container */
+  --card: 281 100% 93%; /* #f3daff */
+
+  /* Basic — MD3 outline-variant / primary */
+  --border: 295 10% 79%; /* #cdc3ce */
+  --input: 300 21% 90%; /* #eadfea */
+  --ring: 279 100% 44%; /* #9100de */
+  --radius: 0.5rem;
+}
+.dark {
+  /* Primary — MD3 primary */
+  --primary: 277 100% 85%; /* #e3b5ff */
+  /* Foreground — MD3 on-background */
+  --foreground: 317 13% 89%; /* #e7e0e5 */
+  /* MD3 on-surface-variant */
+  --muted-foreground: 295 10% 79%; /* #cdc3ce */
+  /* Background — MD3 background */
+  --background: 280 5% 11%; /* #1d1b1e */
+  /* Derived surface container (MD3 palette has no container token) */
+  --muted: 285 5% 16%; /* #29262a */
+  /* MD3 inverse-surface for subtle raised surfaces */
+  --card: 300 4% 19%; /* #332f33 */
+
+  /* Basic — MD3 outline-variant / primary */
+  --border: 285 5% 29%; /* #4b454d */
+  --input: 300 4% 19%; /* #332f33 */
+  --ring: 277 100% 85%; /* #e3b5ff */
+}
+:root {
+  --un-default-border-color: hsl(var(--border) / 1);
+}
+
+/* Body uses the system font; code-like elements use Maple Mono */
+html,
+body {
+  font-family: var(--font-body);
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-code);
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Global */
+a {
+  transition: color 0.2s ease;
+  &:hover {
+    color: hsl(var(--primary) / var(--un-text-opacity, 1));
+  }
+}

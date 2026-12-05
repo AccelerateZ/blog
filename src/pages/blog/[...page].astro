@@ -1,0 +1,61 @@
+---
+import type { GetStaticPaths, Page } from 'astro'
+import type { CollectionEntry } from 'astro:content'
+
+import { Paginator } from 'astro-pure/components/pages'
+import { getBlogCollection, getUniqueTagsWithCount, sortMDByDate } from 'astro-pure/server'
+import BlogList from '@/components/blog/BlogList.astro'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import config from '@/site-config'
+
+export const prerender = true
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const collections = sortMDByDate(await getBlogCollection())
+  const uniqueTags = getUniqueTagsWithCount(collections).map(([tag]) => tag)
+  const collectionsCount = collections.length
+  return paginate(collections, {
+    pageSize: config.content.blogPageSize,
+    props: { uniqueTags, collectionsCount }
+  })
+}) satisfies GetStaticPaths
+
+interface Props {
+  page: Page<CollectionEntry<'blog'>>
+  uniqueTags: string[]
+  collectionsCount: number
+}
+
+const { page, uniqueTags, collectionsCount } = Astro.props
+
+const meta = {
+  description: 'Some posts or archives of my blog',
+  title: 'Blog'
+}
+
+const paginationProps = {
+  ...(page.url.prev && {
+    prevUrl: {
+      text: `← Previous Posts`,
+      url: page.url.prev
+    }
+  }),
+  ...(page.url.next && {
+    nextUrl: {
+      text: `Next Posts →`,
+      url: page.url.next
+    }
+  })
+}
+---
+
+<PageLayout {meta}>
+  <BlogList
+    posts={page.data}
+    {uniqueTags}
+    info={`Page ${page.currentPage} - Showing ${page.data.length} of ${collectionsCount} posts`}
+    showBack
+  >
+    <Paginator slot='pagination' {...paginationProps} />
+  </BlogList>
+</PageLayout>

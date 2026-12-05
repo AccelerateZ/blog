@@ -1,0 +1,18 @@
+---
+import { getBlogCollection, getUniqueTagsWithCount, sortMDByDate } from 'astro-pure/server'
+import BlogList from '@/components/blog/BlogList.astro'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import config from '@/site-config'
+
+const allPosts = sortMDByDate(await getBlogCollection())
+const uniqueTags = getUniqueTagsWithCount(allPosts).map(([tag]) => tag)
+const posts = allPosts.slice(0, config.content.blogPageSize ?? 8)
+---
+
+<PageLayout meta={{ description: config.description, title: 'Blog' }}>
+  <BlogList
+    {posts}
+    {uniqueTags}
+    info={`Showing ${posts.length} of ${allPosts.length} posts`}
+  />
+</PageLayout>
