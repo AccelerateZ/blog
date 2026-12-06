@@ -6,7 +6,7 @@ tags: ['makefile', 'c', 'automation']
 language: 'Simplified Chinese'
 ---
 
-> **转载说明**：本文转载并翻译自 Richard van der Oost 的文章 [The 7 levels of highly effective Makefiles](https://vanderoost.github.io/articles/2026/08/05/levels-of-effective-makefile-cheatsheet/)，原文发布于 2026-08-05，作者以 MIT License 发布，版权归原作者所有。翻译已获得作者授权。原文源码见 [GitHub](https://github.com/vanderoost/vanderoost.github.io/blob/main/docs/articles/posts/2026-08-05_7-levels-effective-makefile-automation/index.md)。
+> **转载说明**：本文转载并翻译自 Richard van der Oost 的文章 [The 7 levels of highly effective Makefiles](https://vanderoost.github.io/articles/2026/08/05/levels-of-effective-makefile-cheatsheet/)，原文发布于 2026-08-05，作者以 MIT License 发布，版权归原作者所有。原文源码见 [GitHub](https://github.com/vanderoost/vanderoost.github.io/blob/main/docs/articles/posts/2026-08-05_7-levels-effective-makefile-automation/index.md)。
 
 坊间传闻，今天还在用的 Makefile，都是恐龙还在地球上溜达的年代写出来的。现在没人会真的再从零写 Makefile 了吧？
 
@@ -1252,5 +1252,5 @@ clean:
 
 ---
 
-**转载信息**：原文 [The 7 levels of highly effective Makefiles](https://vanderoost.github.io/articles/2026/08/05/levels-of-effective-makefile-cheatsheet/) by Richard van der Oost，MIT License。中文翻译已获作者授权，转载请注明出处。
+**转载信息**：原文 [The 7 levels of highly effective Makefiles](https://vanderoost.github.io/articles/2026/08/05/levels-of-effective-makefile-cheatsheet/) by Richard van der Oost，MIT License。转载请注明出处。
 
